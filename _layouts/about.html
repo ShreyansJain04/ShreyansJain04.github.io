@@ -18,7 +18,7 @@ layout: default
           </div>
           {% if page.hero.image -%}
           <div class="hh-photo">
-            <img src="{{ page.hero.image | prepend: 'assets/img/' | relative_url }}" alt="{{ site.first_name }} {{ site.last_name }}">
+            <img src="{{ page.hero.image | prepend: 'assets/img/' | relative_url }}" alt="{{ site.first_name }} {{ site.last_name }}" width="524" height="655" fetchpriority="high">
           </div>
           {%- endif %}
         </section>
@@ -31,12 +31,20 @@ layout: default
         </section>
         {%- endif %}
 
+        {% if page.skills -%}
+        <section class="home-skills" aria-label="Skills">
+          {% for g in page.skills -%}
+          <div class="hs-row"><span class="hs-area">{{ g.area }}</span><ul class="hs-items">{% for i in g.items %}<li>{{ i }}</li>{% endfor %}</ul></div>
+          {%- endfor %}
+        </section>
+        {%- endif %}
+
         {% if page.featured -%}
         <h2 class="home-h2">Featured work <a class="home-more" href="{{ '/projects/' | relative_url }}">All projects →</a></h2>
         <section class="home-featured">
           {% for f in page.featured -%}
           <a class="hf-card" href="{{ f.url | relative_url }}">
-            <div class="hf-thumb"><img src="{{ f.img | relative_url }}" alt="{{ f.title }}" loading="lazy"></div>
+            <div class="hf-thumb"><img src="{{ f.img | relative_url }}" alt="{{ f.title }}" width="1200" height="750" loading="lazy" decoding="async"></div>
             <div class="hf-body">
               {% if f.tag %}<span class="hf-tag">{{ f.tag }}</span>{% endif %}
               <div class="hf-title">{{ f.title }}</div>

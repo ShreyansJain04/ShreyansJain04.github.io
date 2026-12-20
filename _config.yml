@@ -8,13 +8,13 @@ middle_name:
 last_name: Jain
 email: shreyans.jain@alumni.iitgn.ac.in
 description: >
-  Shreyans Jain — IIT Gandhinagar Electrical Engineering graduate (2026), now at Barclays, with research in deep learning for medical ultrasound imaging, vision-language models and geospatial AI.
+  Shreyans Jain builds deep-learning models: diffusion unlearning (TMLR), vision-language pipelines, real-time ultrasound AI. IIT Gandhinagar. Papers, CV.
 footer_text: >
   Built with <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> and the <a href="https://github.com/alshedivat/al-folio" target="_blank">al-folio</a> theme. Hosted on <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
-keywords: Shreyans Jain, IIT Gandhinagar, deep learning, medical ultrasound, computer vision, vision-language models, geospatial AI, Inter IIT
+keywords: Shreyans Jain, machine learning engineer, deep learning, PyTorch, diffusion models, machine unlearning, vision-language models, computer vision, RAG, medical ultrasound, geospatial AI, IIT Gandhinagar, Inter IIT
 
 
-title_tagline: ML, Computer Vision & Ultrasound Research
+title_tagline: Machine Learning & Vision-Language Models
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: 🔬
 
@@ -66,9 +66,8 @@ max_width: 960px
 serve_og_meta: true # Include Open Graph meta tags in the HTML head
 serve_schema_org: true # Include Schema.org in the HTML head
 schema_person: # used for the Person structured data Google reads
-  works_for: Barclays
   alumni_of: Indian Institute of Technology Gandhinagar
-  knows_about: [Deep learning, Computer vision, Medical ultrasound imaging, Vision-language models, Geospatial AI, Diffusion models]
+  knows_about: [Machine learning, Deep learning, PyTorch, Diffusion models, Machine unlearning, Vision-language models, Computer vision, Retrieval-augmented generation, Medical ultrasound imaging, Geospatial AI]
 og_image: https://shreyansjain04.github.io/assets/img/prof_pic.jpg
 
 # -----------------------------------------------------------------------------
