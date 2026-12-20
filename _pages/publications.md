@@ -8,6 +8,7 @@ nav_order: 5
 years: [2026, 2025, 2024]
 ---
 <!-- _pages/publications.md -->
+<p class="section-intro">Also on <a href="https://scholar.google.com/citations?user=e153ofkAAAAJ">Google Scholar</a>. Entries marked <b>Manuscript</b> are drafts that have not been published yet.</p>
 <div class="publications">
 
 {%- for y in page.years %}

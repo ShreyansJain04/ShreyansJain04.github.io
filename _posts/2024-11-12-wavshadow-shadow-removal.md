@@ -2,7 +2,7 @@
 layout: post
 title: "WavShadow: Teaching a Shadow Remover Where to Look"
 date: 2024-11-12
-description: "How Haar wavelets, a SAM adapter, masked-autoencoder priors and Fourier convolutions made ShadowFormer converge in about half the epochs on hard real-world shadows (ICVGIP 2024)."
+description: "How Haar wavelets, a SAM adapter, MAE priors and Fourier convolutions made ShadowFormer converge in about half the epochs on real-world shadows (ICVGIP 2024)."
 tags: [computer-vision, shadow-removal, wavelets, masked-autoencoder, SAM, transformers]
 categories: project-writeups
 related_posts: false

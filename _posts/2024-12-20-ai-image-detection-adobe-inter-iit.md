@@ -2,7 +2,7 @@
 layout: post
 title: "Detecting AI-Generated Images at 32x32: Our Adobe Challenge at Inter-IIT 13.0"
 date: 2024-12-20
-description: "How LeViT, Neighboring Pixel Relationships and frequency-noise augmentation reached 99.21% on CIFAKE, and an honest look at what a zero-shot VLM's artifact explanations were really worth."
+description: "How LeViT, Neighboring Pixel Relationships and frequency-noise augmentation reached 99.21% on CIFAKE, and what zero-shot VLM artifact explanations were worth."
 tags: [deepfake detection, LeViT, NPR, vision-language models]
 categories: project-writeups
 related_posts: false

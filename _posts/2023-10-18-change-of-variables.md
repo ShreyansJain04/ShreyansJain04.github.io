@@ -11,13 +11,11 @@ toc:
   sidebar: left
 ---
 
-# Change of Variables with Jacobian Matrix
-
-### In this notebook, we'll delve into the fundamental concept of changing variables using the Jacobian matrix. Discover why it's crucial in math, physics, and statistics. We'll demonstrate the process, visualize transformations, and explore the significance of the Jacobian matrix in coordinate transformations.
+In this notebook, we'll delve into the fundamental concept of changing variables using the Jacobian matrix. Discover why it's crucial in math, physics, and statistics. We'll demonstrate the process, visualize transformations, and explore the significance of the Jacobian matrix in coordinate transformations.
 
 ## Its Importance:
 
-##### We often change the variables in math to make integrals easier to solve. But there's another reason for doing this – to make the area or volume we're working with more convenient to handle. When we switch to polar, cylindrical, or spherical coordinates, it's usually straightforward to figure out the new boundaries of the area or volume. However, this isn't always the case. So, before we jump into using variable changes in multiple integrals, we first need to understand how these changes affect the shape and size of the region we're working with.
+We often change the variables in math to make integrals easier to solve. But there's another reason for doing this – to make the area or volume we're working with more convenient to handle. When we switch to polar, cylindrical, or spherical coordinates, it's usually straightforward to figure out the new boundaries of the area or volume. However, this isn't always the case. So, before we jump into using variable changes in multiple integrals, we first need to understand how these changes affect the shape and size of the region we're working with.
 
 ```python
 import numpy as np

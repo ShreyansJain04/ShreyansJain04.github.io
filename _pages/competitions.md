@@ -23,15 +23,15 @@ nav_order: 3
 </div>
 
 <div class="xp-item">
-  <div class="xp-head"><span class="xp-role">Amazon ML Challenge 2024</span><span class="xp-date">2024</span></div>
-  <div class="xp-org">National machine learning challenge</div>
-  <ul><li>Ranked <b>52nd among ~80,000 teams</b> (top 0.1%).</li></ul>
-</div>
-
-<div class="xp-item">
   <div class="xp-head"><span class="xp-role">WorldQuant IITGN Alphathon</span><span class="xp-date">2023</span></div>
   <div class="xp-org">Quantitative alpha-generation competition by WorldQuant</div>
   <ul><li>Finished in the top 20 and received a <b>Research Consultant offer and a cash prize</b> from WorldQuant.</li></ul>
+</div>
+
+<div class="xp-item">
+  <div class="xp-head"><span class="xp-role">Amazon ML Challenge 2024</span><span class="xp-date">2024</span></div>
+  <div class="xp-org">National machine learning challenge</div>
+  <ul><li>Ranked <b>52nd among ~80,000 teams</b> (top 0.1%).</li></ul>
 </div>
 
 <div class="xp-item">
