@@ -2,7 +2,7 @@
 layout: post
 title: "Making a Diffusion Model Forget, Without the Training Data"
 date: 2026-03-20
-description: "Variational Diffusion Unlearning (TMLR 2026): treating unlearning as variational inference over the weights, so a diffusion model can drop a class or a style using only the images it should forget."
+description: "Variational Diffusion Unlearning (TMLR 2026): unlearning as variational inference, so a diffusion model drops a class or style using only the images to forget."
 tags: [diffusion-models, machine-unlearning, variational-inference, stable-diffusion, generative-ai]
 categories: project-writeups
 related_posts: false

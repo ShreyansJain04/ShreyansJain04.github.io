@@ -2,7 +2,7 @@
 layout: page
 permalink: /experience/
 title: experience
-description: Internships and research positions.
+description: Deep-learning research internships at IISc Bangalore, Purdue and IIT Gandhinagar, plus industry ML work.
 nav: true
 nav_order: 2
 ---

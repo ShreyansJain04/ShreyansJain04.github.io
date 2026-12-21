@@ -2,10 +2,10 @@
 layout: page
 title: projects
 permalink: /projects/
-description: Side and course projects in ML systems, data and hardware. Research and competition work have their own pages.
+description: Research, Inter-IIT competition and side projects in deep learning, vision-language models, LLMs and data, each with results and code.
 nav: true
 nav_order: 4
-display_categories: ["ML & Data Projects", "Hardware & Embedded"]
+display_categories: ["Research", "Competition", "ML & Data Projects", "Hardware & Embedded"]
 horizontal: false
 ---
 
