@@ -6,5 +6,5 @@ seo_title: CV
 nav: true
 nav_order: 7
 cv_pdf: CVShreyansJain.pdf
-description: Updated November 2026. Download the PDF with the icon on the right.
+description: Updated December 2026. Download the PDF with the icon on the right.
 ---

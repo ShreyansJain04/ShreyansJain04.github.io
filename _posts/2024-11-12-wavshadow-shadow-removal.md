@@ -11,14 +11,14 @@ toc:
 project: wavshadow
 ---
 <div class="tldr" markdown="1">
-**Problem.** Shadow segmentation and removal are hard in complex real-world scenes, and existing removal models converge slowly.  
-**Approach.** Improve ShadowFormer with Masked Autoencoder (MAE) priors trained on Places2 and Fast Fourier Convolution (FFC) blocks, add Haar wavelet features for edges and multi-scale analysis, and use a modified SAM Adapter for segmentation.  
-**Result.** State-of-the-art results on the DESOBA dataset with faster convergence and better removal quality. Accepted at ICVGIP 2024.
+**The question.** A shadow crosses a tiled path. How can we remove its outline while preserving the lines between the tiles?
+
+**Our approach.** We used Haar wavelets to help a SAM adapter predict shadow masks. A modified ShadowFormer used those masks, scene context from a masked autoencoder and Fourier convolutions to restore the image.
+
+**Result.** On DESOBA, error inside the shadow fell from 13.00 to 10.90 RMSE. The gain did not carry over to ISTD.
 </div>
 
-Removing a shadow from a photo sounds like a brightness fix: find the dark region and lighten it. Anyone who has tried knows it isn't. Shadows have soft edges that fade over many pixels, they fall across textures that must survive the fix, and the region under a shadow has lost information that has to be guessed back. Get the mask slightly wrong and you leave a halo. Get the relighting wrong and you leave a patch that's too flat or the wrong colour.
-
-**WavShadow** is our answer to this, published at ICVGIP 2024. It was a four-person project at IIT Gandhinagar with Viraj Vekaria, Karan Gandhi and Aadya Arora (all equal contribution), advised by Prof. Shanmuganathan Raman. This post explains the design choices and what they bought us.
+I’m the first-listed author of [WavShadow](https://arxiv.org/abs/2411.05747), accepted in the [ICVGIP 2024 Tiny Papers track](https://icvgip.in/2024/accepted-tiny-papers). Viraj Vekaria, Karan Gandhi, Aadya Arora and I contributed equally. We worked with Prof. Shanmuganathan Raman at IIT Gandhinagar.
 
 ## Two problems, not one
 
@@ -86,11 +86,11 @@ Quantitatively (PSNR and SSIM higher is better, RMSE lower is better):
 
 Three things stand out:
 
-- **On DESOBA, the full model wins on every metric.** The biggest gain is inside the shadow, where RMSE falls from 13.0 to 10.9 (about 16%). That's the region the MAE prior was meant to help.
+- **On DESOBA, the full model matches or improves on the other rows.** The biggest gain is inside the shadow, where RMSE falls from 13.0 to 10.9 (about 16%). That's the region the MAE prior was meant to help.
 - **FFC matters.** MAE alone improves the whole image but not the shadow region. Adding FFC's global context is what fixes the shadow interior.
-- **On ISTD it's roughly a tie**, with vanilla ShadowFormer slightly ahead. ISTD's simple scenes leave little for a scene prior or global context to add. That's consistent with our reason for focusing on DESOBA.
+- **On ISTD, ShadowFormer performed better**, particularly inside the shadow (4.82 vs 7.60 RMSE). ISTD's simple scenes leave little for a scene prior or global context to add. That's consistent with our reason for focusing on DESOBA.
 
-The clearest practical win is **training speed**. With the MAE prior and FFC blocks, the removal network converged in about **250 epochs instead of about 450** for the original, a 45% saving in training time, for equal or better quality. Adding wavelet features also made the SAM adapter converge faster and segment better, though we didn't measure that speed-up as precisely. A good prior means the network has less to learn from scratch.
+We also tracked **epochs to convergence**. With the MAE prior and FFC blocks, the removal network converged in about **250 epochs instead of about 450** for the original, about 44% fewer epochs. Adding wavelet features also made the SAM adapter converge faster and segment better, though we didn't measure that speed-up as precisely. A good prior means the network has less to learn from scratch.
 
 ## What I'd do differently
 
@@ -103,7 +103,3 @@ The clearest practical win is **training speed**. With the MAE prior and FFC blo
 None of the parts are exotic: a fixed wavelet transform, a pretrained segmenter, a pretrained inpainter, and a convolution with a global receptive field. The lesson for me was about where to put prior knowledge. Each component handles one thing the base model was weak at (sharp edges, region understanding, scene plausibility, global lighting), and together they make a strong model train faster and do better on the hard cases.
 
 **Links:** [Paper (arXiv)](https://arxiv.org/abs/2411.05747)
-
-## My role
-
-- First author; all four authors (with Viraj Vekaria, Karan Gandhi and Aadya Arora) contributed equally.

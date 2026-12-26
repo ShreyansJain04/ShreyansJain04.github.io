@@ -3,7 +3,7 @@ layout: redirect
 title: "Improved Segmentation of Histotripsy Bubble Clouds Using Modern CNN Architectures and Combined Dice-Focal Loss"
 description: "EfficientNet-B0 U-Net with Dice-Focal loss segments histotripsy ablation in B-mode ultrasound: mean IoU 0.838 with 7.9M parameters."
 img: assets/img/projects/bubbleseg/thumb.jpg
-importance: "2"
+importance: 5
 category: "Research"
 advisor: "Prof. Himanshu Shekhar (IITGN) & Prof. Kenneth B. Bader (UChicago)"
 status: "Manuscript"
