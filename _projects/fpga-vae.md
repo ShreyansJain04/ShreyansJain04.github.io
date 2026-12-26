@@ -6,8 +6,6 @@ img: assets/img/projects/fpga-vae/thumb.jpg
 importance: 1
 category: "Hardware & Embedded"
 period: "Spring 2024"   # TODO: verify; Vivado project files in the repo are dated April 2024
-links:
-  code: https://github.com/ShreyansJain04/DigitalSystemsVAE
 tags: [FPGA, Verilog, VAE, quantization, digital-systems]
 ---
 

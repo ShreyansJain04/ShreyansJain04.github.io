@@ -89,7 +89,7 @@ The streak intensity profile mattered. Real streaks are not uniform bars, so we 
 - Designed and implemented the two-stage framework (multi-channel U-Net segmentation, Fourier-attention U-Net inpainting).
 - Built the synthetic streak generator (Gaussian intensity modulation) and the training data pipeline.
 - First author on the ISTU 2024 abstract (Taipei) and co-author on the SAUS 2024 paper; poster linked above.
-- Equal first inventor on the published Indian patent *A Real-Time Ultrasound Image Processing System and a Method Thereof* (Application No. 202621026094, published Apr 2026).
+- Equal first inventor on the published Indian patent application *A Real-Time Ultrasound Image Processing System and a Method Thereof* (Application No. 202621026094, published Apr 2026).
 
 ## Links
 

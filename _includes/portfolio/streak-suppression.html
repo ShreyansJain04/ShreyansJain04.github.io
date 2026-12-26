@@ -1,0 +1,11 @@
+<figure class="trio scans">
+  {% assign columns = 'Input,Mask,Restored' | split: ',' %}
+  {% for column in columns %}
+    <div>
+      <div class="photo">
+        <img loading="lazy" src="{{ '/assets/img/projects/streak-suppression/image.png' | relative_url }}" alt="{{ column }} for an ultrasound scan with vertical streaks">
+      </div>
+      <span>{{ column }}</span>
+    </div>
+  {% endfor %}
+</figure>

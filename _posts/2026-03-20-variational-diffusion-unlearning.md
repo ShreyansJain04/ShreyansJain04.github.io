@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Making a Diffusion Model Forget, Without the Training Data"
+title: "How Can We Tell If a Diffusion Model Has Forgotten?"
 date: 2026-03-20
 description: "Variational Diffusion Unlearning (TMLR 2026): unlearning as variational inference, so a diffusion model drops a class or style using only the images to forget."
 tags: [diffusion-models, machine-unlearning, variational-inference, stable-diffusion, generative-ai]
@@ -11,14 +11,14 @@ toc:
 project: vdu
 ---
 <div class="tldr" markdown="1">
-**Problem.** Diffusion models can generate content you need to remove after training, such as a class or an artist's style. Retraining without that data is expensive, and most unlearning methods assume access to the full training set.  
-**Approach.** A one-step, data-constrained method that fine-tunes the model using **only the data to be forgotten**, with a loss derived from variational inference.  
-**Result.** High unlearning rates with far better image quality than the baselines on MNIST, CIFAR-10 and tinyImageNet, and style and object removal in Stable Diffusion. Published in **TMLR 2026**.
+**The question.** If a model stops drawing cars but also loses the road and trees, has it really learned to forget selectively?
+
+**My contribution.** As a research intern at IISc Bangalore, I reviewed the method, identified gaps in the reasoning and proposed the experimental setup. Subhodip Panda developed the core mathematical idea.
+
+**What we measured.** We tracked how often the unwanted class appeared and how well the model still generated other classes. A high forgetting score alone can hide a broken generator.
 </div>
 
-Suppose you have a trained diffusion model and you find out it can produce something it shouldn't: a copyrighted artist's style, a person's likeness, or just a class you no longer want it to generate. The clean fix is to retrain from scratch without that data. That is usually far too expensive, and often impossible, because you no longer have the full training set.
-
-This post walks through **Variational Diffusion Unlearning (VDU)**, the method we developed during my research internship in Prof. Prathosh A.P.'s lab at IISc Bangalore. It started as a NeurIPS 2024 workshop paper (Safe Generative AI) and grew into a journal paper in *Transactions on Machine Learning Research* (2026), with Subhodip Panda, M S Varun, Sarthak Kumar Maharana and Prathosh A.P.
+I co-authored this work with Subhodip Panda, Varun M S, Sarthak Kumar Maharana and Prof. Prathosh A.P. The [NeurIPS 2024 Safe Generative AI workshop paper](https://openreview.net/pdf?id=B2wDjiED9V) marks Varun and me as equal contributors. The [TMLR paper](https://openreview.net/forum?id=mAHRgieyOV) followed in 2026.
 
 ## The setting: you only have what you want to forget
 
@@ -83,7 +83,7 @@ All baselines were held to the same rule (no access to $$D_r$$) and the same sho
 
 *Each cell is PUL (%) / u-FID, averaged over three seeds.*
 
-The pattern is consistent. Among methods that respect the no-$$D_r$$ rule, VDU has the best image quality on every class, and the best or near-best forgetting. Where a baseline forgets more, it pays dearly for it. Selective Amnesia removes 85% of ships from CIFAR-10, but its u-FID of 250 means the rest of its output has collapsed. VDU removes 72% with a u-FID of 24.5, roughly ten times better.
+The pattern is consistent. Among methods that respect the no-$$D_r$$ rule, VDU has the best image quality on every class, and the best or near-best forgetting. Where a baseline forgets more, it pays dearly for it. Selective Amnesia removes 85% of ships from CIFAR-10, but its u-FID of 250 means the rest of its output has collapsed. VDU removes 72% with a u-FID of 24.5, about one tenth the u-FID of Selective Amnesia.
 
 <div class="row">
   <div class="col-sm mt-3 mt-md-0">{% include figure.html path="assets/img/projects/vdu/cifar_initial.png" class="img-fluid rounded z-depth-1" zoomable=true caption="Samples from the pretrained CIFAR-10 DDPM." %}</div>
@@ -113,7 +113,7 @@ That trade-off is clear in the epoch ablation. Unlearning digit 1 from MNIST:
 | PUL (%) | 75.1 | 86.6 | 97.9 | 99.6 | 100.0 |
 | u-FID | 14.4 | 33.7 | 56.2 | 106.2 | 218.8 |
 
-By epoch 5 the digit is completely gone, but image quality is 15 times worse. The reason is built into the loss: the plasticity term has no lower bound, so if you keep minimising it, the model keeps moving away from where it started. In practice you stop early, after one or two epochs, where most of the forgetting has happened and quality is still close to the original.
+By epoch 5 the digit is gone in our samples, but u-FID has risen from 14.4 to 218.8. The reason is built into the loss: the plasticity term has no lower bound, so if you keep minimising it, the model keeps moving away from where it started. In practice you stop early, after one or two epochs, where most of the forgetting has happened and quality is still close to the original.
 
 $$\gamma$$ is the other control. At $$\gamma = 1$$ only the leash is active, so the model barely changes (PUL of 17% on MNIST, under 2% on CIFAR-10). At $$\gamma = 0$$ there is no leash. Values between 0.1 and 0.3 gave the best balance across datasets.
 
@@ -129,14 +129,8 @@ $$\gamma$$ is the other control. At $$\gamma = 1$$ only the leash is active, so 
 - **You need several checkpoints.** $$\mu^*$$ and $$\sigma^*$$ come from independently trained models. That is cheap for small DDPMs but not for a model the size of Stable Diffusion, unless the checkpoints already exist.
 - **No natural stopping point.** Because the plasticity term is unbounded, the number of epochs is a real hyperparameter that needs tuning.
 
-## Takeaway
+## What the experiment tells us
 
-The idea I find most satisfying here is the reframing: unlearning isn't "do gradient ascent and hope". Write down which posterior you actually want, see that Bayes' rule lets you reach it without the data you've lost, and let variational inference turn that into a loss. The two resulting terms, a push away from the forget set and a variance-weighted leash back to the original, explain both why the method works and where it breaks.
+I would look at the retained classes before celebrating a high forgetting score. In the ship experiment, Selective Amnesia suppressed more ships, but its samples from the remaining classes had much worse u-FID. That trade-off is easy to miss if you rank methods by a single number.
 
-**Links:** [TMLR paper (OpenReview)](https://openreview.net/forum?id=mAHRgieyOV) · [arXiv](https://arxiv.org/abs/2510.04058)
-
-## My role
-
-- Worked on the variational formulation and the stability regularizer as a research intern (May–Nov 2024).
-- Ran class-unlearning experiments on DDPMs and the comparisons with the baselines.
-- Co-authored the NeurIPS 2024 Safe Generative AI workshop paper and the TMLR journal version.
+[Journal paper](https://openreview.net/forum?id=mAHRgieyOV) · [Code](https://github.com/Subhodip123/VDU) · [Preprint](https://arxiv.org/abs/2510.04058)

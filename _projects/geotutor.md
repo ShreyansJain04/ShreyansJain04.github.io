@@ -8,8 +8,6 @@ category: "Research"
 period: "May 2025 – Jul 2025"
 advisor: "Prof. Dharmendra Saraswat & Prof. Vaneet Aggarwal, Purdue University"
 status: "Research internship · Purdue"
-links:
-  code: https://github.com/ShreyansJain04/GISLLM
 tags: [LLM, RAG, education, GIS, tutoring-system, FastAPI]
 highlights:
   - "Intelligent tutoring system for GIS education on a hybrid RAG pipeline: BM25 + dense FAISS retrieval + cross-encoder reranking, with citations on every answer."
@@ -51,4 +49,3 @@ The draft is a system paper: no quantitative evaluation is reported yet. The pro
 ## My role
 
 - Designed and implemented GeoTutor end to end: the hybrid RAG pipeline (BM25 + dense retrieval + cross-encoder reranking), prompt engineering for context-aware responses, and the adaptive tutoring components.
-- Source: CV description; code at [GISLLM](https://github.com/ShreyansJain04/GISLLM).

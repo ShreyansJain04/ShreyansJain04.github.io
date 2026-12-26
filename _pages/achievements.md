@@ -18,7 +18,7 @@ nav_order: 6
   <div class="ach"><div class="ach-icon">🎓</div><div class="ach-title">Dean's List</div><div class="ach-sub">Semesters I, II and IV, IIT Gandhinagar</div></div>
   <div class="ach"><div class="ach-icon">🎯</div><div class="ach-title">All-India Rank 3, IMU-CET 2022</div><div class="ach-sub">Among 40,000 candidates</div></div>
   <div class="ach"><div class="ach-icon">🎓</div><div class="ach-title">Devika &amp; Prashant Nadkarni Scholarship</div><div class="ach-sub">₹1,00,000 for an international research internship, AY 2024-25</div></div>
-  <div class="ach"><div class="ach-icon">📜</div><div class="ach-title">Two published Indian patents</div><div class="ach-sub">Ultrasound imaging, equal first inventor (2026)</div></div>
+  <div class="ach"><div class="ach-icon">📜</div><div class="ach-title">Two published Indian patent applications</div><div class="ach-sub">Ultrasound imaging, equal first inventor (2026)</div></div>
   <div class="ach"><div class="ach-icon">⛵</div><div class="ach-title">National Squad, Sailing</div><div class="ach-sub">Selected for the national sailing squad (2021); represented India at the India International Sailing Regatta, Chennai</div></div>
   <div class="ach"><div class="ach-icon">⛵</div><div class="ach-title">Best Helm &amp; Most Promising Sailor</div><div class="ach-sub">NDA Inland Enterprise Championship; Hyderabad Sailing Week, Laser 4.7</div></div>
   <div class="ach"><div class="ach-icon">🏆</div><div class="ach-title">Amazon ML Challenge 2024</div><div class="ach-sub">Rank 52 of ~80,000 teams (top 0.1%)</div></div>
