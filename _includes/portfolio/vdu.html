@@ -1,0 +1,13 @@
+<figure>
+  {% assign car = '/assets/img/blog/vdu/car-downhill-epochs.jpg' | relative_url %}
+  <div class="pair">
+    <div class="photo car"><img loading="lazy" src="{{ car }}" alt="Original output with a white car on a road through a forest."></div>
+    <div class="photo car"><img loading="lazy" src="{{ car }}" id="epoch-image" alt="At epoch 8, the car is gone and the forest has changed."></div>
+  </div>
+  <div class="captions"><span>Original</span><output for="epoch">Epoch 8 / 10</output></div>
+  <div class="control" hidden>
+    <button id="play" type="button">Play</button>
+    <input type="range" id="epoch" min="0" max="10" step="1" value="8" aria-label="Unlearning epoch" aria-valuetext="Epoch 8 of 10">
+  </div>
+  <figcaption>“a car going downhill” · Stable Diffusion outputs from our paper, with the same prompt and seed.</figcaption>
+</figure>

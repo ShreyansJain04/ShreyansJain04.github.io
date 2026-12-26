@@ -1,131 +1,70 @@
----
-layout: default
----
-
-<!-- about.html -->
-      <div class="post">
-        {% if page.hero -%}
-        <section class="home-hero">
-          <div class="hh-text">
-            {% if page.hero.eyebrow %}<p class="hh-eyebrow">{{ page.hero.eyebrow }}</p>{% endif %}
-            <h1 class="hh-name">{{ site.first_name }} {{ site.last_name }}</h1>
-            <p class="hh-lead">{{ page.hero.lead }}</p>
-            <div class="hh-ctas">
-              {% for c in page.hero.ctas -%}
-              <a class="hh-btn{% if c.primary %} primary{% endif %}" href="{{ c.url | relative_url }}">{% if c.icon %}<i class="{{ c.icon }}"></i>{% endif %}{{ c.label }}{% if c.primary %} <i class="fa-solid fa-arrow-right"></i>{% endif %}</a>
-              {%- endfor %}
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+  <head>
+    {% include metadata.html %}
+    <link rel="canonical" href="{{ canonical }}">
+    <link rel="alternate" type="application/atom+xml" title="{{ site.blog_name }}" href="{{ '/feed.xml' | absolute_url }}">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E{{ site.icon }}%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="{{ '/assets/css/portfolio.css' | relative_url }}">
+    <script defer src="{{ '/assets/js/portfolio.js' | relative_url }}"></script>
+  </head>
+  <body>
+    <header>
+      <div class="who">
+        <img src="{{ '/assets/img/prof_pic.jpg' | relative_url }}" width="58" height="58" alt="">
+        <div>
+          <h1>{{ site.first_name }} {{ site.last_name }}</h1>
+          <p class="now">{{ page.current }}</p>
+        </div>
+      </div>
+      <nav aria-label="Main">
+        <a class="writing" href="{{ '/blog/' | relative_url }}">Writing</a>
+        <a href="{{ '/assets/pdf/CVShreyansJain.pdf' | relative_url }}">CV ↗</a>
+        <a href="mailto:{{ site.email }}">Email ↗</a>
+        <button hidden id="theme" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" fill="none" />
+            <path d="M12 3a9 9 0 0 0 0 18z" />
+          </svg>
+        </button>
+      </nav>
+    </header>
+    <main>
+      <div class="intro">{{ content }}</div>
+      {% for story in page.stories %}
+        {% assign project_url = '/projects/' | append: story.project | append: '/' %}
+        {% assign project = site.projects | where: 'url', project_url | first %}
+        <article id="{{ story.project }}">
+          <div class="copy">
+            <div class="eyebrow">{{ story.label }}</div>
+            <h2>{{ story.title }}</h2>
+            {{ story.copy | markdownify }}
+            <div class="links">
+              <a href="{{ project.redirect | relative_url }}">{{ story.read }} →</a>
+              {% if project.links.paper %}<a href="{{ project.links.paper }}">Paper ↗</a>{% endif %}
+              {% if project.links.code %}<a href="{{ project.links.code }}">Code ↗</a>{% endif %}
             </div>
           </div>
-          {% if page.hero.image -%}
-          <div class="hh-photo">
-            <img src="{{ page.hero.image | prepend: 'assets/img/' | relative_url }}" alt="{{ site.first_name }} {{ site.last_name }}" width="524" height="655" fetchpriority="high">
-          </div>
-          {%- endif %}
-        </section>
-
-        {% if page.proof -%}
-        <section class="home-proof">
-          {% for p in page.proof -%}
-          <div class="hp-item"><div class="hp-big">{{ p.big }}</div><div class="hp-label">{{ p.label }}</div></div>
-          {%- endfor %}
-        </section>
-        {%- endif %}
-
-        {% if page.skills -%}
-        <section class="home-skills" aria-label="Skills">
-          {% for g in page.skills -%}
-          <div class="hs-row"><span class="hs-area">{{ g.area }}</span><ul class="hs-items">{% for i in g.items %}<li>{{ i }}</li>{% endfor %}</ul></div>
-          {%- endfor %}
-        </section>
-        {%- endif %}
-
-        {% if page.featured -%}
-        <h2 class="home-h2">Featured work <a class="home-more" href="{{ '/projects/' | relative_url }}">All projects →</a></h2>
-        <section class="home-featured">
-          {% for f in page.featured -%}
-          <a class="hf-card" href="{{ f.url | relative_url }}">
-            <div class="hf-thumb"><img src="{{ f.img | relative_url }}" alt="{{ f.title }}" width="1200" height="750" loading="lazy" decoding="async"></div>
-            <div class="hf-body">
-              {% if f.tag %}<span class="hf-tag">{{ f.tag }}</span>{% endif %}
-              <div class="hf-title">{{ f.title }}</div>
-              <div class="hf-blurb">{{ f.blurb }}</div>
-            </div>
-          </a>
-          {%- endfor %}
-        </section>
-        {%- endif %}
-
-        <article>
-        {%- else -%}
-        <header class="post-header">
-          <h1 class="post-title">
-           {% if site.title == "blank" -%}<span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }} {{ site.last_name }}{%- else -%}{{ site.title }}{%- endif %}
-          </h1>
-          <p class="desc">{{ page.subtitle }}</p>
-        </header>
-
-        <article>
-          {% if page.profile -%}
-          <div class="profile float-{%- if page.profile.align == 'left' -%}left{%- else -%}right{%- endif -%}">
-            {%- if page.profile.image %}
-              {%- assign profile_image_path = page.profile.image | prepend: 'assets/img/' -%}
-
-              {% if page.profile.image_circular %}
-                {%- assign profile_image_class = "img-fluid z-depth-1 rounded-circle" -%}
-              {% else %}
-                {%- assign profile_image_class = "img-fluid z-depth-1 rounded" -%}
-              {% endif %}
-
-              {% include figure.html
-              path=profile_image_path
-              class=profile_image_class
-              alt=page.profile.image -%}
-            {% endif -%}
-            {%- if page.profile.address %}
-            <div class="address">
-              {{ page.profile.address }}
-            </div>
-            {%- endif %}
-          </div>
-          {%- endif %}
-
-          {%- endif %}
-
-          <div class="clearfix">
-            {{ content }}
-          </div>
-
-          <!-- News -->
-          {% if page.news and site.announcements.enabled -%}
-            <h2><a href="{{ '/news/' | relative_url }}" style="color: inherit;">news</a></h2>
-            {%- include news.html limit=true %}
-          {%- endif %}
-
-          <!-- Latest posts -->
-          {% if page.latest_posts -%}
-            <h2 class="home-h2">Latest posts <a class="home-more" href="{{ '/blog/' | relative_url }}">All posts →</a></h2>
-            {%- include latest_posts.html %}
-          {%- endif %}
-
-          <!-- Selected papers -->
-          {% if page.selected_papers -%}
-            <h2 class="home-h2">Selected publications <a class="home-more" href="{{ '/publications/' | relative_url }}">All publications →</a></h2>
-            {%- include selected_papers.html %}
-          {%- endif %}
-
-          <!-- Social -->
-          {%- if page.social %}
-            <div class="social">
-              <div class="contact-icons">
-                {% include social.html %}
-              </div>
-
-              <div class="contact-note">
-                {{ site.contact_note }}
-              </div>
-
-            </div>
-          {%- endif %}
+          {% include portfolio/{{ story.project }}.html %}
         </article>
-
-</div>
+      {% endfor %}
+    </main>
+    <nav class="tail" aria-label="Explore">
+      <a href="{{ '/projects/' | relative_url }}">All projects →</a>
+      <a href="{{ '/research/' | relative_url }}">Research →</a>
+      <a href="{{ '/publications/' | relative_url }}">Publications →</a>
+      <a href="{{ '/blog/' | relative_url }}">Writing →</a>
+      <a href="{{ '/experience/' | relative_url }}">Experience →</a>
+    </nav>
+    <footer>
+      <p>I led <a href="{{ '/competitions/' | relative_url }}">two Inter-IIT teams to silver</a>. I’ve also <a href="{{ '/achievements/' | relative_url }}">sailed for India</a>.</p>
+      <div class="links">
+        <a href="https://github.com/{{ site.github_username }}">GitHub ↗</a>
+        <a href="https://scholar.google.com/citations?user={{ site.scholar_userid }}">Scholar ↗</a>
+        <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}/">LinkedIn ↗</a>
+        <a href="mailto:{{ site.email }}">Email ↗</a>
+      </div>
+    </footer>
+    {% include scripts/analytics.html %}
+  </body>
+</html>

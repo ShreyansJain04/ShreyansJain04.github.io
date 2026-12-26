@@ -1,0 +1,20 @@
+<figure>
+  <div class="trio shadows">
+    {% assign columns = 'Input,Predicted mask,Restored' | split: ',' %}
+    {% for column in columns %}
+      <div>
+        <div class="photo">
+          <img loading="lazy" src="{{ '/assets/img/projects/wavshadow/results.png' | relative_url }}" alt="{{ column }} from the DESOBA pavement example">
+        </div>
+        <span>{{ column }}</span>
+      </div>
+    {% endfor %}
+  </div>
+  <div class="stages" role="group" aria-label="WavShadow example" hidden>
+    <button type="button" aria-pressed="true">Pavement</button>
+    <button type="button" aria-pressed="false">Court</button>
+    <button type="button" aria-pressed="false">Grass</button>
+    <button type="button" aria-pressed="false">Road</button>
+  </div>
+  <figcaption aria-live="polite">Follow the tile joints through the shadow. The white mask marks the area to restore.</figcaption>
+</figure>
