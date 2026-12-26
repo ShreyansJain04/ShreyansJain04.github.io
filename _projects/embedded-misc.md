@@ -11,7 +11,7 @@ tags: [Arduino, STM32, sensors, embedded-C, hardware]
 ---
 
 <div class="tldr" markdown="1">
-Three hands-on builds from coursework, each with its own repository. Details below come from the repositories; anything not documented there is left out.
+Three embedded systems I worked on during my electrical engineering degree.
 </div>
 
 ## Accident Alert Helmet
@@ -20,7 +20,7 @@ An Arduino-style sketch (`FallAlertHelmet.ino`) reads an MPU-6050 accelerometer 
 
 ## Portable Oscilloscope and Function Generator
 
-Firmware for an STM32L4R5 board (CubeIDE project). It samples signals with the ADC into a 128-point buffer and draws them on an SSD1306 OLED, with push-button controls for amplitude and time-axis zoom and axis toggling. A menu-driven function generator uses the DAC for sine, square, triangular and sawtooth waves with selectable amplitude, frequency and offset. [Code](https://github.com/ShreyansJain04/Portable-Oscilloscope-Function-Generator)
+Firmware for an STM32L4R5 board (CubeIDE project). It samples signals with the ADC into a 128-point buffer and draws them on an SSD1306 OLED, with push-button controls for amplitude and time-axis zoom and axis toggling. A menu-driven function generator uses the DAC for sine, square, triangular and sawtooth waves with selectable amplitude, frequency and offset.
 
 ## DC Anemometer
 

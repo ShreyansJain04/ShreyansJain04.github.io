@@ -17,7 +17,7 @@ nav_order: 2
     <li>Built an adaptive teaching engine with a learner-memory model that generates personalized learning plans, detects conceptual errors, and schedules reviews with the SuperMemo-2 spaced-repetition algorithm.</li>
     <li>Built the FastAPI + Pydantic backend with FAISS indexing and integrated it with a teammate's React frontend; journal manuscript in preparation.</li>
   </ul>
-  <div class="project-links"><a class="btn-link-pill" href="/projects/geotutor/"><i class="fas fa-folder-open"></i> Project</a><a class="btn-link-pill" href="https://github.com/ShreyansJain04/GISLLM" target="_blank" rel="noopener"><i class="fab fa-github"></i> Code</a></div>
+  <div class="project-links"><a class="btn-link-pill" href="/projects/geotutor/"><i class="fas fa-folder-open"></i> Project</a></div>
 </div>
 
 <div class="xp-item">
