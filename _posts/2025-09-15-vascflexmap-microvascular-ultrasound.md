@@ -125,7 +125,7 @@ ULM's insight is that you can beat the resolution limit by accumulating many spa
 
 This line of work is also covered by an Indian patent application (applicant: IIT Gandhinagar) on which I'm a co-inventor: *System and Method for Super-Resolution Ultrasound Reconstruction with Representation Learning* (Application No. 202521001823 A, filed 8 January 2025, published 20 February 2026 in Official Journal No. 08/2026, p. 21528; FER issued 19 March 2026 in Journal No. 13/2026, p. 37723; not granted through 25 December 2026).
 
-**Status:** manuscript in preparation.
+**Status:** bioRxiv preprint ([doi:10.64898/2026.02.27.708398](https://doi.org/10.64898/2026.02.27.708398), posted 2 March 2026).
 
 ## My role
 
