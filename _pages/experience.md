@@ -39,7 +39,7 @@ nav_order: 2
     <li><b>BubbleSeg:</b> CNN segmentation of histotripsy bubble clouds with a combined Dice-Focal loss.</li>
     <li><b>VascFlexMap:</b> transformer-decoder network for microvascular ultrasound imaging at low frame rates.</li>
     <li>Two presentations at <b>ISTU 2024</b> (Taipei) and one at <b>IEEE SAUS 2024</b>.</li>
-    <li><b>Two published Indian patent applications</b> as equal first inventor: <i>A Real-Time Ultrasound Image Processing System and a Method Thereof</i> (202621026094) and <i>A System and Method for Super-Resolution Ultrasound Reconstruction with Representation Learning on Sparse Data</i> (202521001823).</li>
+    <li><b>Two published Indian patent applications</b> as co-inventor (applicant: IIT Gandhinagar): <i>A Real-Time Ultrasound Image Processing System and a Method Thereof</i> (202621026094 A, published Apr 2026) and <i>System and Method for Super-Resolution Ultrasound Reconstruction with Representation Learning</i> (202521001823 A, published Feb 2026; FER issued Mar 2026).</li>
   </ul>
   <div class="project-links"><a class="btn-link-pill" href="/blog/2024/realtime-streak-suppression-ultrasound/"><i class="fas fa-folder-open"></i> Streak suppression</a><a class="btn-link-pill" href="/blog/2025/bubbleseg-histotripsy-dice-focal/"><i class="fas fa-folder-open"></i> BubbleSeg</a><a class="btn-link-pill" href="/blog/2025/vascflexmap-microvascular-ultrasound/"><i class="fas fa-folder-open"></i> VascFlexMap</a></div>
 </div>

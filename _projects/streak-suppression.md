@@ -6,7 +6,7 @@ img: assets/img/projects/streak-suppression/thumb.jpg
 importance: "3"
 category: "Research"
 advisor: "Prof. Himanshu Shekhar, MUSE Lab, IITGN"
-status: "IEEE SAUS 2024 · ISTU 2024 · Patent application"
+status: "IEEE SAUS 2024 · ISTU 2024 · Published patent application"
 period: "Dec 2023 – Jul 2024"
 team: "Shreyans Jain, Mihir Agarwal, Ruchika Dhawan, Nishita Mistry, Himanshu Shekhar"
 links:
