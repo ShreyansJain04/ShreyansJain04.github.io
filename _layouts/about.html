@@ -18,6 +18,8 @@
         </div>
       </div>
       <nav aria-label="Main">
+        <a class="nav-extra" href="{{ '/research/' | relative_url }}">Research</a>
+        <a class="nav-extra" href="{{ '/publications/' | relative_url }}">Publications</a>
         <a class="writing" href="{{ '/blog/' | relative_url }}">Writing</a>
         <a href="{{ '/assets/pdf/CVShreyansJain.pdf' | relative_url }}">CV ↗</a>
         <a href="mailto:{{ site.email }}">Email ↗</a>
@@ -60,7 +62,7 @@
       <p>I led <a href="{{ '/competitions/' | relative_url }}">two Inter-IIT teams to silver</a>. I’ve also <a href="{{ '/achievements/' | relative_url }}">sailed for India</a>.</p>
       <div class="links">
         <a href="https://github.com/{{ site.github_username }}">GitHub ↗</a>
-        <a href="https://scholar.google.com/citations?user={{ site.scholar_userid }}">Scholar ↗</a>
+        {% if site.scholar_userid %}<a href="https://scholar.google.com/citations?user={{ site.scholar_userid }}">Scholar ↗</a>{% endif %}
         <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}/">LinkedIn ↗</a>
         <a href="mailto:{{ site.email }}">Email ↗</a>
       </div>

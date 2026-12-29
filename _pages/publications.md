@@ -8,7 +8,7 @@ nav_order: 5
 years: [2026, 2025, 2024]
 ---
 <!-- _pages/publications.md -->
-<p class="section-intro">Also on <a href="https://scholar.google.com/citations?user=e153ofkAAAAJ">Google Scholar</a>. Entries marked <b>Manuscript</b> are drafts that have not been published yet.</p>
+<p class="section-intro">{% if site.scholar_userid %}Also on <a href="https://scholar.google.com/citations?user={{ site.scholar_userid }}">Google Scholar</a>. {% endif %}Entries marked <b>Manuscript</b> are drafts that have not been published yet.</p>
 <div class="publications">
 
 {%- for y in page.years %}
@@ -31,5 +31,38 @@ years: [2026, 2025, 2024]
 
 *Applicant for both: Indian Institute of Technology Gandhinagar. Listed in official Patent Office Journal order; under Indian patent law, all named co-inventors hold equal legal status regardless of order.*
 
-- **A Real-Time Ultrasound Image Processing System and a Method Thereof**. Indian Patent Application No. 202621026094 A. Inventors: H. Shekhar, M. Agarwal, R. Dhawan, K. Gandhi, S. Jain. Filed 5 March 2026; published 24 April 2026 (Official Journal of the Patent Office No. 17/2026, p. 46116; 36 pages, 11 claims). Status: **Published** (no FER or grant published through Journal No. 52/2026, 25 December 2026). Covers real-time suppression of streak artifacts in B-mode ultrasound during therapy. ([project](/blog/2024/realtime-streak-suppression-ultrasound/))
-- **System and Method for Super-Resolution Ultrasound Reconstruction with Representation Learning**. Indian Patent Application No. 202521001823 A. Inventors: R. Dhawan, M. Agarwal, S. Jain, H. V. Ruparel, H. Shekhar. Filed 8 January 2025; published 20 February 2026 (Official Journal of the Patent Office No. 08/2026, p. 21528; 26 pages, 10 claims). Status: **Published; First Examination Report (FER) issued 19 March 2026** (Official Journal No. 13/2026, 27 March 2026, p. 37723; not granted through Journal No. 52/2026, 25 December 2026). ([project](/blog/2025/vascflexmap-microvascular-ultrasound/))
+<div class="patent-card">
+  <div class="patent-head">
+    <span class="patent-title">System and Method for Super-Resolution Ultrasound Reconstruction with Representation Learning</span>
+    <span class="status-pill">FER reply filed · awaiting review</span>
+  </div>
+  <div class="patent-meta"><b>Indian Patent App. No. 202521001823 A</b> · 26 pages, 10 claims · <a href="/blog/2025/vascflexmap-microvascular-ultrasound/">Project →</a></div>
+  <div class="patent-meta"><b>Inventors:</b> R. Dhawan, M. Agarwal, S. Jain, H. V. Ruparel, H. Shekhar</div>
+  <div class="patent-meta">Filed 8 Jan 2025 · Published 20 Feb 2026 (Journal No. 08/2026, p. 21528) · FER issued 19 Mar 2026 (Journal No. 13/2026, p. 37723); reply filed, no grant published through Journal No. 52/2026 (25 Dec 2026).</div>
+  <div class="patent-steps" aria-label="Patent prosecution stage">
+    <span class="patent-step done">✓ Filed</span><span class="patent-arrow">→</span>
+    <span class="patent-step done">✓ Published</span><span class="patent-arrow">→</span>
+    <span class="patent-step done">✓ FER</span><span class="patent-arrow">→</span>
+    <span class="patent-step done">✓ Reply filed</span><span class="patent-arrow">→</span>
+    <span class="patent-step active">Review / Hearing</span><span class="patent-arrow">→</span>
+    <span class="patent-step">Grant</span>
+  </div>
+</div>
+
+<div class="patent-card">
+  <div class="patent-head">
+    <span class="patent-title">A Real-Time Ultrasound Image Processing System and a Method Thereof</span>
+    <span class="status-pill">Published</span>
+  </div>
+  <div class="patent-meta"><b>Indian Patent App. No. 202621026094 A</b> · 36 pages, 11 claims · Covers real-time suppression of streak artifacts in B-mode ultrasound during therapy · <a href="/blog/2024/realtime-streak-suppression-ultrasound/">Project →</a></div>
+  <div class="patent-meta"><b>Inventors:</b> H. Shekhar, M. Agarwal, R. Dhawan, K. Gandhi, S. Jain</div>
+  <div class="patent-meta">Filed 5 Mar 2026 · Published 24 Apr 2026 (Journal No. 17/2026, p. 46116). No FER or grant published through Journal No. 52/2026 (25 Dec 2026).</div>
+  <div class="patent-steps" aria-label="Patent prosecution stage">
+    <span class="patent-step done">✓ Filed</span><span class="patent-arrow">→</span>
+    <span class="patent-step done">✓ Published</span><span class="patent-arrow">→</span>
+    <span class="patent-step active">Exam / FER</span><span class="patent-arrow">→</span>
+    <span class="patent-step">Reply filed</span><span class="patent-arrow">→</span>
+    <span class="patent-step">Review / Hearing</span><span class="patent-arrow">→</span>
+    <span class="patent-step">Grant</span>
+  </div>
+</div>

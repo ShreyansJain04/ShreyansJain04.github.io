@@ -481,7 +481,8 @@ footer .links a {
   nav {
     gap: 10px;
   }
-  nav .writing {
+  nav .writing,
+  nav .nav-extra {
     display: none;
   }
   h1 {
