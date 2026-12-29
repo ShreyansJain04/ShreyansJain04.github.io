@@ -123,7 +123,7 @@ The limitations are real:
 
 ULM's insight is that you can beat the resolution limit by accumulating many sparse observations. VascFlexMap asks how far a learned prior can stand in for some of those observations. On this data, the answer is: far enough to recover the vessel tree from 2 FPS and a few hundred frames, as long as you accept vessels about three times wider. For a clinical scanner that can't do 1,000 FPS, that's a trade worth having.
 
-This line of work is also covered by an Indian patent application on which I'm an equal first inventor: *A System and Method for Super-Resolution Ultrasound Reconstruction with Representation Learning on Sparse Data* (Application No. 202521001823, filed January 2025, published February 2026).
+This line of work is also covered by an Indian patent application (applicant: IIT Gandhinagar) on which I'm a co-inventor: *System and Method for Super-Resolution Ultrasound Reconstruction with Representation Learning* (Application No. 202521001823 A, filed 8 January 2025, published 20 February 2026 in Official Journal No. 08/2026, p. 21528; FER issued 19 March 2026 in Journal No. 13/2026, p. 37723; not granted through 25 December 2026).
 
 **Status:** manuscript in preparation.
 
@@ -131,5 +131,5 @@ This line of work is also covered by an Indian patent application on which I'm a
 
 - Co-author of the manuscript (equal-contribution first authors are Ruchika Dhawan and Mihir Agarwal).
 - Contributed to the ISTU 2024 hybrid attention-based U-Net on sparse ULM data that preceded this work.
-- Equal first inventor on a published Indian patent application from this line of work: *A System and Method for Super-Resolution Ultrasound Reconstruction with Representation Learning on Sparse Data* (Application No. 202521001823, published Feb 2026).
+- Co-inventor on a published Indian patent application from this line of work: *System and Method for Super-Resolution Ultrasound Reconstruction with Representation Learning* (Application No. 202521001823 A; applicant: IIT Gandhinagar; filed 8 Jan 2025, published 20 Feb 2026 in Official Journal No. 08/2026, p. 21528; FER issued 19 Mar 2026 in Journal No. 13/2026, p. 37723). Inventors in official order: R. Dhawan, M. Agarwal, S. Jain, H. V. Ruparel, H. Shekhar.
 <!-- TODO: add specific contributions (e.g. preprocessing, experiments, figures) once confirmed. -->
