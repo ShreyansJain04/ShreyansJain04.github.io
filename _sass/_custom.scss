@@ -118,6 +118,21 @@ html[data-theme='dark'] .role-pill { color: #6ee7b7; }
 .course-chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0 1.5rem;
   span { font-size: .8rem; padding: .2rem .6rem; border-radius: 6px; background: var(--global-code-bg-color); } }
 
+// ---------- patent cards & pipeline ----------
+.patent-card { border: 1px solid var(--global-divider-color); border-left: 3px solid var(--global-theme-color); border-radius: 8px;
+  padding: .95rem 1.1rem; margin: .85rem 0 1.1rem; background: var(--global-card-bg-color, transparent);
+  .patent-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .35rem .75rem; margin-bottom: .35rem; }
+  .patent-title { font-weight: 600; font-size: 1rem; color: var(--global-text-color); }
+  .patent-meta { font-size: .86rem; color: var(--global-text-color-light); margin: .2rem 0; }
+  .patent-steps { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; margin-top: .65rem; font-size: .72rem; font-weight: 600; }
+  .patent-step { padding: .16rem .5rem; border-radius: 999px; border: 1px solid var(--global-divider-color); color: var(--global-text-color-light); }
+  .patent-step.done { background: rgba(16,185,129,.14); color: #059669; border-color: rgba(16,185,129,.45); }
+  .patent-step.active { background: rgba(59,130,246,.14); color: #2563eb; border-color: rgba(59,130,246,.45); }
+  .patent-arrow { opacity: .45; font-size: .68rem; } }
+html[data-theme='dark'] .patent-card {
+  .patent-step.done { color: #6ee7b7; }
+  .patent-step.active { color: #93c5fd; } }
+
 // ---------- project facts box at the top of project write-ups ----------
 .project-facts { border: 1px solid var(--global-divider-color); border-radius: 10px; padding: .8rem 1rem; margin: 0 0 1.5rem;
   .entry-badges { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .4rem; .badge-award.small { margin-bottom: 0; } }
